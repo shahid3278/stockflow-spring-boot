@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockFlow · Inventory & orders</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<strong class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#bafd76"/><path d="M7 13 17 7 27 13 17 19Z M7 18 17 24 27 18 M7 23 17 29 27 23" stroke="#123b34" fill="none" stroke-width="2.2" stroke-linejoin="round"/></svg>StockFlow</strong>
+<nav><button data-page="products" aria-pressed="true">Inventory</button><button data-page="orders" aria-pressed="false">Orders</button></nav>
+<span id="sync" role="status">Connecting…</span></div></header>
+<main class="wrap">
+<div class="bar title"><div><small>OPERATIONS / WORKSPACE</small><h1 id="heading">Inventory</h1></div>
+<div class="actions"><button id="newProduct">+ Product</button><button class="primary" id="newOrder">+ New order</button></div></div>
+<div id="message" role="status"></div>
+<section class="metrics" id="metrics" aria-label="Inventory summary"></section>
+<section class="panel">
+<div class="tools"><input id="search" type="search" aria-label="Search" placeholder="Search by name or SKU">
+<select id="filter" aria-label="Status"></select><button id="refresh">↻ Refresh</button></div>
+<div class="scroll"><table><thead id="columns"></thead><tbody id="rows"></tbody></table></div>
+<div id="empty" hidden></div>
+<footer id="count"></footer>
+</section>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"><form id="editor">
+<div class="bar"><h2 id="dialogTitle"></h2><button aria-label="Close" type="button" id="close">×</button></div>
+<div id="fields"></div><p id="error" role="alert"></p>
+<button class="primary" id="submit">Save</button>
+</form></dialog>
+</body></html>

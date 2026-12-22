@@ -1,0 +1,75 @@
+*{box-sizing:border-box}
+:root{font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:#172f2c;background:#f4f6f4;--deep:#103f37;--line:#dde5e1;--muted:#5c706b}
+body,h1,h2,p{margin:0}
+.wrap{width:min(1160px,92%);margin:auto}
+.bar,.brand,.actions,.tools,nav,.line,.detail{display:flex;align-items:center;gap:12px}
+.bar,.detail{justify-content:space-between}
+header{background:#102f2c;color:white}
+header .bar{height:76px;gap:40px}
+.brand{font-size:22px;letter-spacing:-1px}
+nav{margin-right:auto;height:100%;gap:6px}
+button,input,select{font:inherit;color:inherit;border:1px solid #cedbd5;background:white;border-radius:9px;padding:10px 16px;min-width:0}
+button{cursor:pointer;font-weight:600;font-size:14px;transition:background .15s}
+button:hover{background:#edfaed}
+button:disabled{opacity:.5;cursor:default}
+nav button{background:none;border:0;color:#c5d9d4}
+nav button[aria-pressed=true],nav button:hover{background:#28504b;color:white}
+.primary{background:var(--deep);color:white;border-color:var(--deep)}
+.primary:hover{background:#236354}
+#sync{font-size:13px;color:#d4eadf}
+#sync:before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#f4b16b}
+#sync.ready:before{background:#bafd76}
+.title{margin:40px 0 26px}
+small,th{font-size:11px;color:var(--muted);letter-spacing:1.2px;font-weight:700}
+h1{font-size:clamp(32px,4vw,44px);letter-spacing:-1.8px;line-height:1.15;margin-top:6px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px}
+article,.panel,dialog{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 3px 8px #19332804}
+article{padding:21px;overflow:hidden;position:relative}
+article:first-child{background:var(--deep);color:white}
+article:first-child small{color:#c7e3d9}
+article:first-child:after{content:"";position:absolute;right:-42px;bottom:-58px;width:122px;height:122px;border:1px solid #bafd7670;border-radius:50%;box-shadow:0 0 0 13px #bafd7615,0 0 0 26px #bafd7615,0 0 0 39px #bafd7615}
+article b{display:block;font-size:clamp(22px,2.3vw,32px);margin:6px 0;letter-spacing:-1px;overflow-wrap:anywhere}
+article span,footer,.hint{color:var(--muted);font-size:13px}
+article:first-child span{color:#bafd76}
+article.warn b{color:#a4550a}
+.panel{overflow:hidden}
+.tools,footer{padding:20px 24px;flex-wrap:wrap}
+#search{width:min(340px,100%);margin-right:auto}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{border-block:1px solid var(--line);padding:15px 22px}
+th{background:#f8faf9;text-transform:uppercase}
+td:last-child{text-align:right}
+td button,.line button,#close{padding:6px 11px}
+td strong{display:block;max-width:340px;text-overflow:ellipsis;overflow:hidden}
+code{font:12px monospace;color:var(--muted)}
+.pill{font-size:12px;background:#e1f6eb;color:#126046;padding:5px 10px;border-radius:20px;font-weight:600}
+.low{background:#fff2da;color:#8e4d00}
+.out,.danger{background:#ffebe8;color:#9a261e}
+button.danger{border-color:#ffc9c2}
+button.danger:hover{background:#ffdbd5}
+#empty{padding:55px 20px;text-align:center;color:var(--muted)}
+#message:not(:empty){padding:12px 18px;background:#e0f1e7;margin-bottom:16px;border-radius:10px}
+dialog{width:min(525px,94%);padding:26px;color:inherit}
+dialog::backdrop{background:#08242188;backdrop-filter:blur(3px)}
+h2{letter-spacing:-.7px}
+#fields{margin:18px 0;overflow-wrap:anywhere}
+label{display:grid;gap:5px;font-size:14px;margin:13px 0}
+.line{margin:12px 0;gap:7px}
+.line select{flex:1}
+.line input{width:85px}
+.detail{border-top:1px solid var(--line);padding:14px 0}
+#error{color:#a4251e;margin:12px 0}
+#submit{width:100%}
+@media(max-width:760px){
+.metrics{grid-template-columns:1fr 1fr;gap:10px}
+header .bar{height:auto;flex-wrap:wrap;gap:8px;padding:14px 0}
+nav{order:3;width:100%}
+.title{align-items:start;flex-direction:column;margin:24px 0}
+article,.tools,footer{padding:14px}
+#search{width:100%}
+.tools select{flex:1}
+dialog{padding:16px}
+th,td{padding:12px}
+td strong{max-width:190px}
+}

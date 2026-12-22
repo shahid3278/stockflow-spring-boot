@@ -1,0 +1,11 @@
+target/
+data/
+*.db
+*.log
+.env*
+.idea/
+.vscode/
+*.iml
+*.err
+*.local
+.DS_Store
