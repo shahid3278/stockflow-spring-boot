@@ -4,7 +4,13 @@
 
 A local inventory and order manager built with Java 17, Spring Boot 3.5, JPA and Flyway. A browser dashboard tracks units, inventory value in INR, low-stock items and active orders. The central challenge is keeping stock accurate when two buyers request the last units at the same time.
 
-## Run locally
+[Quick start](#quick-start) | [Two-minute demo](#two-minute-demo) | [Allocation rules](#how-allocation-works) | [HTTP API](#http-api)
+
+![StockFlow demo showing six sample products, three low-stock alerts and one sold-out item](docs/dashboard.png)
+
+**Try the API** with `POST /api/orders`. Either every line is allocated or the entire order rolls back. Use `POST /api/orders/{id}/cancel` to restore the units exactly once.
+
+## Quick start
 
 Install JDK 17 and Maven 3.9+. From the directory containing `pom.xml` run
 
